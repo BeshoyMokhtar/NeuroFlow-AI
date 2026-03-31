@@ -1,0 +1,186 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* NeuroFlow AI Theme - Futuristic SaaS */
+  --background: #0B0F19;
+  --foreground: #E8ECF4;
+  --card: rgba(17, 24, 39, 0.6);
+  --card-foreground: #E8ECF4;
+  --popover: #0B0F19;
+  --popover-foreground: #E8ECF4;
+  --primary: #22FF88;
+  --primary-foreground: #0B0F19;
+  --secondary: rgba(34, 255, 136, 0.1);
+  --secondary-foreground: #22FF88;
+  --muted: #1A1F2E;
+  --muted-foreground: #8B92A5;
+  --accent: #22FF88;
+  --accent-foreground: #0B0F19;
+  --destructive: #FF4757;
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(34, 255, 136, 0.15);
+  --input: rgba(34, 255, 136, 0.1);
+  --ring: #22FF88;
+  --chart-1: #22FF88;
+  --chart-2: #00D4FF;
+  --chart-3: #7B61FF;
+  --chart-4: #FF6B9D;
+  --chart-5: #FFD93D;
+  --radius: 0.75rem;
+  
+  /* Custom NeuroFlow tokens */
+  --neon-green: #22FF88;
+  --neon-green-glow: 0 0 20px rgba(34, 255, 136, 0.4), 0 0 40px rgba(34, 255, 136, 0.2);
+  --glass-bg: rgba(17, 24, 39, 0.6);
+  --glass-border: rgba(34, 255, 136, 0.15);
+  --navy-deep: #0B0F19;
+  --navy-light: #1A1F2E;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-serif: var(--font-space-grotesk), 'Space Grotesk', serif;
+  --font-mono: 'Geist Mono', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(34, 255, 136, 0.3), 0 0 40px rgba(34, 255, 136, 0.1);
+  }
+  50% { 
+    box-shadow: 0 0 30px rgba(34, 255, 136, 0.5), 0 0 60px rgba(34, 255, 136, 0.2);
+  }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+/* Glassmorphism utilities */
+.glass {
+  background: rgba(17, 24, 39, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(34, 255, 136, 0.15);
+}
+
+.neon-text {
+  text-shadow: 0 0 10px rgba(34, 255, 136, 0.5), 0 0 20px rgba(34, 255, 136, 0.3);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #22FF88 0%, #00D4FF 50%, #22FF88 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Radial gradient overlay */
+.radial-gradient {
+  background: radial-gradient(ellipse at center top, rgba(34, 255, 136, 0.1) 0%, transparent 60%);
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(17, 24, 39, 0.4);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(34, 255, 136, 0.1);
+    @apply shadow-xl;
+  }
+
+  .neon-glow {
+    box-shadow:
+      0 0 20px rgba(34, 255, 136, 0.4),
+      0 0 40px rgba(34, 255, 136, 0.2);
+  }
+
+  .grid-pattern {
+    background-image:
+      linear-gradient(rgba(34, 255, 136, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34, 255, 136, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+}
+.neon-glow-strong {
+  box-shadow:
+    0 0 10px rgba(0, 255, 170, 0.5),
+    0 0 20px rgba(0, 255, 170, 0.4),
+    0 0 40px rgba(0, 255, 170, 0.3);
+}
+.neon-icon {
+  box-shadow:
+    0 0 8px rgba(0,255,170,0.6),
+    0 0 20px rgba(0,255,170,0.4);
+}
