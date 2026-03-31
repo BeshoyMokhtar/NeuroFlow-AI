@@ -121,7 +121,7 @@ export const Hero = memo(function Hero() {
           className="relative mx-auto mb-10 w-full max-w-4xl aspect-video overflow-hidden rounded-2xl border border-border/40 shadow-2xl"
         >
           <Image
-            src="/placeholder.svg"
+            src="/profile-pic.webp"
             alt="NeuroFlow AI dashboard and workflow automation preview"
             fill
             priority
